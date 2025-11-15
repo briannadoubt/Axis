@@ -1,0 +1,72 @@
+{
+  "metadata": {
+    "name": "TVRemote_Default",
+    "version": 1,
+    "platform": "tvOS",
+    "author": "Axis"
+  },
+  "layers": [
+    {
+      "name": "navigation",
+      "priority": 100,
+      "isEnabled": true,
+      "bindings": [
+        {
+          "trigger": {
+            "element": { "device": "tvremote", "element": "remote_dpad_x" },
+            "kind": "axis",
+            "threshold": 0.0,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "moveX" },
+          "axisResponse": { "scale": 1.0, "deadzone": 0.2, "invert": false, "curve": "linear", "smoothing": 0.1 },
+          "consumesInput": false
+        },
+        {
+          "trigger": {
+            "element": { "device": "tvremote", "element": "remote_dpad_y" },
+            "kind": "axis",
+            "threshold": 0.0,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "moveY" },
+          "axisResponse": { "scale": 1.0, "deadzone": 0.2, "invert": false, "curve": "linear", "smoothing": 0.1 },
+          "consumesInput": false
+        }
+      ]
+    },
+    {
+      "name": "actions",
+      "priority": 120,
+      "isEnabled": true,
+      "bindings": [
+        {
+          "trigger": {
+            "element": { "device": "tvremote", "element": "remote_select" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "action", "value": "jump" },
+          "axisResponse": null,
+          "consumesInput": true
+        },
+        {
+          "trigger": {
+            "element": { "device": "tvremote", "element": "remote_menu" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "action", "value": "menu" },
+          "axisResponse": null,
+          "consumesInput": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "name": "Keyboard_Default",
+    "version": 1,
+    "platform": "universal",
+    "author": "Axis"
+  },
+  "layers": [
+    {
+      "name": "movement",
+      "priority": 100,
+      "isEnabled": true,
+      "bindings": [
+        {
+          "trigger": {
+            "element": { "device": "keyboard", "element": "key_26" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "moveY" },
+          "axisResponse": { "scale": 1.0, "deadzone": 0.05, "invert": false, "curve": "linear", "smoothing": 0.0 },
+          "consumesInput": false
+        },
+        {
+          "trigger": {
+            "element": { "device": "keyboard", "element": "key_22" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "moveY" },
+          "axisResponse": { "scale": -1.0, "deadzone": 0.05, "invert": false, "curve": "linear", "smoothing": 0.0 },
+          "consumesInput": false
+        },
+        {
+          "trigger": {
+            "element": { "device": "keyboard", "element": "key_7" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "moveX" },
+          "axisResponse": { "scale": 1.0, "deadzone": 0.05, "invert": false, "curve": "linear", "smoothing": 0.0 },
+          "consumesInput": false
+        },
+        {
+          "trigger": {
+            "element": { "device": "keyboard", "element": "key_4" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "moveX" },
+          "axisResponse": { "scale": -1.0, "deadzone": 0.05, "invert": false, "curve": "linear", "smoothing": 0.0 },
+          "consumesInput": false
+        }
+      ]
+    },
+    {
+      "name": "look",
+      "priority": 80,
+      "isEnabled": true,
+      "bindings": [
+        {
+          "trigger": {
+            "element": { "device": "mouse", "element": "pointer_delta_x" },
+            "kind": "axis",
+            "threshold": 0.0,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "lookX" },
+          "axisResponse": { "scale": 0.75, "deadzone": 0.0, "invert": false, "curve": "linear", "smoothing": 0.02 },
+          "consumesInput": false
+        },
+        {
+          "trigger": {
+            "element": { "device": "mouse", "element": "pointer_delta_y" },
+            "kind": "axis",
+            "threshold": 0.0,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "lookY" },
+          "axisResponse": { "scale": -0.75, "deadzone": 0.0, "invert": false, "curve": "linear", "smoothing": 0.02 },
+          "consumesInput": false
+        }
+      ]
+    },
+    {
+      "name": "actions",
+      "priority": 120,
+      "isEnabled": true,
+      "bindings": [
+        {
+          "trigger": {
+            "element": { "device": "keyboard", "element": "key_44" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "action", "value": "jump" },
+          "axisResponse": null,
+          "consumesInput": true
+        },
+        {
+          "trigger": {
+            "element": { "device": "keyboard", "element": "key_9" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "action", "value": "attack" },
+          "axisResponse": null,
+          "consumesInput": true
+        }
+      ]
+    }
+  ]
+}

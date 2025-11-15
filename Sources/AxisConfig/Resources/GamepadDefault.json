@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "name": "Gamepad_Default",
+    "version": 1,
+    "platform": "universal",
+    "author": "Axis"
+  },
+  "layers": [
+    {
+      "name": "movement",
+      "priority": 100,
+      "isEnabled": true,
+      "bindings": [
+        {
+          "trigger": {
+            "element": { "device": "controller_default", "element": "left_stick_x" },
+            "kind": "axis",
+            "threshold": 0.0,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "moveX" },
+          "axisResponse": { "scale": 1.0, "deadzone": 0.15, "invert": false, "curve": "linear", "smoothing": 0.04 },
+          "consumesInput": false
+        },
+        {
+          "trigger": {
+            "element": { "device": "controller_default", "element": "left_stick_y" },
+            "kind": "axis",
+            "threshold": 0.0,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "moveY" },
+          "axisResponse": { "scale": 1.0, "deadzone": 0.15, "invert": false, "curve": "linear", "smoothing": 0.04 },
+          "consumesInput": false
+        }
+      ]
+    },
+    {
+      "name": "look",
+      "priority": 90,
+      "isEnabled": true,
+      "bindings": [
+        {
+          "trigger": {
+            "element": { "device": "controller_default", "element": "right_stick_x" },
+            "kind": "axis",
+            "threshold": 0.0,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "lookX" },
+          "axisResponse": { "scale": 1.0, "deadzone": 0.2, "invert": false, "curve": "linear", "smoothing": 0.03 },
+          "consumesInput": false
+        },
+        {
+          "trigger": {
+            "element": { "device": "controller_default", "element": "right_stick_y" },
+            "kind": "axis",
+            "threshold": 0.0,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "axis", "value": "lookY" },
+          "axisResponse": { "scale": -1.0, "deadzone": 0.2, "invert": false, "curve": "linear", "smoothing": 0.03 },
+          "consumesInput": false
+        }
+      ]
+    },
+    {
+      "name": "actions",
+      "priority": 110,
+      "isEnabled": true,
+      "bindings": [
+        {
+          "trigger": {
+            "element": { "device": "controller_default", "element": "button_a" },
+            "kind": "button",
+            "threshold": 0.5,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "action", "value": "jump" },
+          "axisResponse": null,
+          "consumesInput": true
+        },
+        {
+          "trigger": {
+            "element": { "device": "controller_default", "element": "button_r2" },
+            "kind": "button",
+            "threshold": 0.2,
+            "comparison": "greaterThanOrEqual",
+            "modifiers": []
+          },
+          "target": { "type": "action", "value": "attack" },
+          "axisResponse": null,
+          "consumesInput": true
+        }
+      ]
+    }
+  ]
+}
