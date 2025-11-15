@@ -1,0 +1,179 @@
+{
+  "$schema" : "https:\/\/json-schema.org\/draft\/2020-12\/schema",
+  "properties" : {
+    "layers" : {
+      "items" : {
+        "properties" : {
+          "bindings" : {
+            "items" : {
+              "properties" : {
+                "axisResponse" : {
+                  "properties" : {
+                    "curve" : {
+                      "enum" : [
+                        "linear",
+                        "squared",
+                        "cubed"
+                      ]
+                    },
+                    "deadzone" : {
+                      "type" : "number"
+                    },
+                    "invert" : {
+                      "type" : "boolean"
+                    },
+                    "scale" : {
+                      "type" : "number"
+                    },
+                    "smoothing" : {
+                      "type" : "number"
+                    }
+                  },
+                  "type" : [
+                    "object",
+                    "null"
+                  ]
+                },
+                "consumesInput" : {
+                  "type" : "boolean"
+                },
+                "target" : {
+                  "properties" : {
+                    "type" : {
+                      "enum" : [
+                        "action",
+                        "axis"
+                      ]
+                    },
+                    "value" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [
+                    "type",
+                    "value"
+                  ],
+                  "type" : "object"
+                },
+                "trigger" : {
+                  "properties" : {
+                    "comparison" : {
+                      "enum" : [
+                        "greaterThanOrEqual",
+                        "lessThanOrEqual"
+                      ]
+                    },
+                    "element" : {
+                      "properties" : {
+                        "device" : {
+                          "type" : "string"
+                        },
+                        "element" : {
+                          "type" : "string"
+                        }
+                      },
+                      "required" : [
+                        "device",
+                        "element"
+                      ],
+                      "type" : "object"
+                    },
+                    "kind" : {
+                      "enum" : [
+                        "button",
+                        "axis",
+                        "gesture",
+                        "custom"
+                      ]
+                    },
+                    "modifiers" : {
+                      "items" : {
+                        "properties" : {
+                          "device" : {
+                            "type" : "string"
+                          },
+                          "element" : {
+                            "type" : "string"
+                          }
+                        },
+                        "required" : [
+                          "device",
+                          "element"
+                        ],
+                        "type" : "object"
+                      },
+                      "type" : "array"
+                    },
+                    "threshold" : {
+                      "type" : "number"
+                    }
+                  },
+                  "required" : [
+                    "element",
+                    "kind",
+                    "threshold",
+                    "comparison",
+                    "modifiers"
+                  ],
+                  "type" : "object"
+                }
+              },
+              "required" : [
+                "trigger",
+                "target",
+                "consumesInput"
+              ],
+              "type" : "object"
+            },
+            "type" : "array"
+          },
+          "isEnabled" : {
+            "type" : "boolean"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "priority" : {
+            "type" : "integer"
+          }
+        },
+        "required" : [
+          "name",
+          "priority",
+          "isEnabled",
+          "bindings"
+        ],
+        "type" : "object"
+      },
+      "type" : "array"
+    },
+    "metadata" : {
+      "properties" : {
+        "author" : {
+          "type" : [
+            "string",
+            "null"
+          ]
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "platform" : {
+          "type" : [
+            "string",
+            "null"
+          ]
+        },
+        "version" : {
+          "type" : "integer"
+        }
+      },
+      "type" : "object"
+    }
+  },
+  "required" : [
+    "layers"
+  ],
+  "title" : "Axis Input Map",
+  "type" : "object"
+}

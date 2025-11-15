@@ -1,0 +1,17 @@
+name: Docs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate-docs:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build DocC Archive
+        run: swift package generate-documentation --target Axis --output-path build/Axis.doccarchive
+      - name: Upload Archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: Axis.doccarchive
+          path: build/Axis.doccarchive

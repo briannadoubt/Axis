@@ -1,0 +1,79 @@
+# Getting Started with Axis
+
+@Metadata {
+    @Tutorials(name: "Axis Tutorials")
+}
+
+@Intro(title: "Unify every controller") {
+    Learn how to define actions/axes, load an `InputMap`, and drive gameplay through `InputRouter`.
+}
+
+@Section(title: "Define your enums") {
+    @Content {
+        Axis stays generic: create enums that conform to ``AxisCore/GameActionProtocol`` and ``AxisCore/AxisIDProtocol`` so the router can surface strongly typed state.
+    }
+    @Steps {
+        @Step(number: 1, title: "Create enums") {
+            ```swift
+            import AxisCore
+
+            enum GameAction: String, CaseIterable, GameActionProtocol {
+                case jump, dash, interact
+            }
+
+            enum GameAxis: String, CaseIterable, AxisIDProtocol {
+                case moveX, moveY, lookX, lookY
+            }
+            ```
+        }
+        @Step(number: 2, title: "Load a map") {
+            ```swift
+            import AxisConfig
+
+            let loader = InputMapLoader<GameAction, GameAxis>()
+            let (map, issues) = try loader.loadValidated(
+                resource: AxisConfigResources.keyboard,
+                actionResolver: GameAction.init(rawValue:),
+                axisResolver: GameAxis.init(rawValue:)
+            )
+            ```
+            Review any warnings in `issues` before shipping.
+        }
+    }
+}
+
+@Section(title: "Start adapters and update") {
+    @Content {
+        Wire the adapters you need (keyboard, mouse, controller, touch) and call ``AxisCore/InputRouter/update(deltaTime:timestamp:)`` each frame.
+    }
+    @Steps {
+        @Step(number: 1, title: "Launch adapters") {
+            ```swift
+            import AxisAdapters
+
+            let router = InputRouter<GameAction, GameAxis>(map: map)
+            let keyboard = KeyboardAdapter(router: router)
+            let mouse = MouseAdapter(router: router)
+            keyboard.start(); mouse.start()
+            ```
+        }
+        @Step(number: 2, title: "Consume state") {
+            ```swift
+            func update(deltaTime: TimeInterval) {
+                let state = router.update(deltaTime: deltaTime)
+                if state.wasJustPressed(.jump) {
+                    player.jump()
+                }
+            }
+            ```
+        }
+    }
+}
+
+@Section(title: "Next steps") {
+    @Content {
+        - Use ``AxisMapDSL/InputMapDSL`` to author maps in Swift.
+        - Run `swift run AxisTool validate …` inside CI to catch config regressions.
+        - Drop ``AxisDebug/AxisDebugOverlay`` into debug builds to visualize live state.
+    }
+}
